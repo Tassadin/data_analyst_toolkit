@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local example datasets
+examples/*.csv
+examples/*.xlsx
+examples/*.xls
+examples/*.json
