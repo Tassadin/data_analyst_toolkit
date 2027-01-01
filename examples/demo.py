@@ -1,24 +1,25 @@
-from analyst_toolkit import (
-    load_data,
-    validate_ranges,
-    range_violations
-)
-
+from analyst_toolkit import load_data, validate_schema
 
 df = load_data(
     "examples/consumer_shopping_behavior_survey.csv"
 )
 
-rules = {
-    "Age": (0, 120)
+schema = {
+    "Response_ID": "integer",
+    "Timestamp": "datetime",
+    "Age": "integer",
+    "Best_Shopping_Mode": "string",
+    "Price_Comparison_Frequency": "numeric"
 }
 
-print("\nVALIDATION SUMMARY\n")
-print(
-    validate_ranges(df, rules).to_string(index=False)
+report = validate_schema(
+    df,
+    schema,
+    strict=False
 )
 
-print("\nVALIDATION VIOLATIONS\n")
-print(
-    range_violations(df, rules).to_string(index=False)
-)
+print("\nSCHEMA VALIDATION REPORT\n")
+print(report.to_string(index=False))
+
+print("\nSCHEMA VIOLATIONS\n")
+print(report[~report["valid"]].to_string(index=False))
