@@ -21,6 +21,7 @@ def sample_csv(tmp_path):
 
 
 def test_load_csv(sample_csv):
+    # Verify that a semicolon-separated CSV loads as a DataFrame with 3 rows and 3 columns.
 
     df = load_data(sample_csv, sep=";")
 
@@ -29,6 +30,7 @@ def test_load_csv(sample_csv):
 
 
 def test_nrows(sample_csv):
+    # Verify that nrows limits the number of imported rows without removing columns.
 
     df = load_data(sample_csv, sep=";", nrows=2)
 
@@ -36,6 +38,7 @@ def test_nrows(sample_csv):
 
 
 def test_usecols(sample_csv):
+    # Verify that usecols imports only the requested columns.
 
     df = load_data(
         sample_csv,
@@ -47,6 +50,7 @@ def test_usecols(sample_csv):
 
 
 def test_multiple_kwargs(sample_csv):
+    # Verify that multiple CSV options work together and preserve the expected sales total.
 
     df = load_data(
         sample_csv,
@@ -61,12 +65,14 @@ def test_multiple_kwargs(sample_csv):
 
 
 def test_file_not_found(tmp_path):
+    # Verify that requesting a missing file raises FileNotFoundError.
 
     with pytest.raises(FileNotFoundError):
         load_data(tmp_path / "missing.csv")
 
 
 def test_unsupported_format(tmp_path):
+    # Verify that an unsupported file extension raises ValueError.
 
     file_path = tmp_path / "test.txt"
     file_path.write_text("Test content")
@@ -76,12 +82,14 @@ def test_unsupported_format(tmp_path):
 
 
 def test_invalid_parameter(sample_csv):
+    # Verify that an unsupported reader argument raises TypeError.
 
     with pytest.raises(TypeError):
         load_data(sample_csv, invalid_parameter=True)
 
 
 def test_uppercase_extension(tmp_path):
+    # Verify that uppercase CSV extensions are recognized and numeric values are preserved.
 
     file_path = tmp_path / "sales.CSV"
     file_path.write_text("sales\n100\n200")
@@ -93,6 +101,7 @@ def test_uppercase_extension(tmp_path):
 
 
 def test_empty_file(tmp_path):
+    # Verify that an empty CSV raises pandas EmptyDataError.
 
     file_path = tmp_path / "empty.csv"
     file_path.write_text("")
@@ -102,6 +111,7 @@ def test_empty_file(tmp_path):
 
 
 def test_load_excel(tmp_path):
+    # Verify that an Excel round trip preserves the original DataFrame.
 
     file_path = tmp_path / "sales.xlsx"
 
@@ -118,6 +128,7 @@ def test_load_excel(tmp_path):
 
 
 def test_excel_sheet_name(tmp_path):
+    # Verify that sheet_name selects the requested Excel worksheet and its values.
 
     file_path = tmp_path / "report.xlsx"
 
@@ -138,6 +149,7 @@ def test_excel_sheet_name(tmp_path):
 
 
 def test_load_json(tmp_path):
+    # Verify that a JSON records round trip preserves the original DataFrame.
 
     file_path = tmp_path / "sales.json"
 
@@ -154,6 +166,7 @@ def test_load_json(tmp_path):
 
 
 def test_malformed_csv(tmp_path):
+    # Verify that a CSV row with too many fields raises pandas ParserError.
 
     file_path = tmp_path / "malformed.csv"
 

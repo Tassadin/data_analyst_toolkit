@@ -15,6 +15,7 @@ def sample_df():
 
 
 def test_column_report_structure(sample_df):
+    # Verify that the column report has one row per input column and the expected seven fields.
     report = column_report(sample_df)
 
     assert isinstance(report, pd.DataFrame)
@@ -32,12 +33,14 @@ def test_column_report_structure(sample_df):
 
 
 def test_column_names(sample_df):
+    # Verify that the report preserves the original column names and order.
     report = column_report(sample_df)
 
     assert list(report["column"]) == list(sample_df.columns)
 
 
 def test_column_dtypes(sample_df):
+    # Verify that reported data types match the original DataFrame data types.
     report = column_report(sample_df)
 
     assert list(report["dtype"]) == list(
@@ -46,6 +49,7 @@ def test_column_dtypes(sample_df):
 
 
 def test_column_non_missing(sample_df):
+    # Verify that non-missing values are counted correctly for each column.
     report = column_report(sample_df).set_index("column")
 
     assert report.loc["name", "non_missing"] == 4
@@ -54,6 +58,7 @@ def test_column_non_missing(sample_df):
 
 
 def test_column_missing_values(sample_df):
+    # Verify that missing values are counted correctly for each column.
     report = column_report(sample_df).set_index("column")
 
     assert report.loc["name", "missing_values"] == 0
@@ -62,6 +67,7 @@ def test_column_missing_values(sample_df):
 
 
 def test_column_missing_percentage(sample_df):
+    # Verify that one missing value out of four gives a missing rate of 25%.
     report = column_report(sample_df).set_index("column")
 
     assert report.loc["sales", "missing_percentage"] == 25
@@ -69,6 +75,7 @@ def test_column_missing_percentage(sample_df):
 
 
 def test_unique_values(sample_df):
+    # Verify that distinct non-missing values are counted correctly.
     report = column_report(sample_df).set_index("column")
 
     assert report.loc["name", "unique_values"] == 3
@@ -77,6 +84,7 @@ def test_unique_values(sample_df):
 
 
 def test_duplicate_values(sample_df):
+    # Verify that repetitions beyond the first occurrence are counted, excluding missing values.
     report = column_report(sample_df).set_index("column")
 
     assert report.loc["name", "duplicate_values"] == 1
@@ -85,6 +93,7 @@ def test_duplicate_values(sample_df):
 
 
 def test_empty_column_report():
+    # Verify that columns without rows are retained and report zero counts and percentages.
     df = pd.DataFrame(columns=["A", "B"])
 
     report = column_report(df)
@@ -95,6 +104,7 @@ def test_empty_column_report():
 
 
 def test_all_missing_column():
+    # Verify that an entirely missing column reports 100% missing and no distinct or repeated values.
     df = pd.DataFrame({"A": [None, None, None]})
 
     report = column_report(df).set_index("column")
@@ -106,6 +116,7 @@ def test_all_missing_column():
 
 
 def test_column_report_unchanged(sample_df):
+    # Verify that generating a column report leaves the original DataFrame unchanged.
     original_df = sample_df.copy(deep=True)
 
     column_report(sample_df)

@@ -15,6 +15,7 @@ def sample_df():
 
 
 def test_summary_structure(sample_df):
+    # Verify that the summary has one row per numeric column and the expected six fields.
 
     report = outlier_summary(sample_df)
 
@@ -32,6 +33,7 @@ def test_summary_structure(sample_df):
 
 
 def test_summary_counts(sample_df):
+    # Verify that both methods report the expected counts, including zero for constant columns.
 
     report = outlier_summary(sample_df).set_index("column")
 
@@ -43,6 +45,7 @@ def test_summary_counts(sample_df):
 
 
 def test_valid_values():
+    # Verify that NaN and infinities are excluded from the denominator used for both percentages.
 
     df = pd.DataFrame({
         "sales": (
@@ -65,6 +68,7 @@ def test_valid_values():
 
 
 def test_all_missing():
+    # Verify that a column with no valid observations reports zero counts and percentages.
 
     df = pd.DataFrame({
         "sales": [np.nan, np.nan, np.nan]
@@ -80,6 +84,7 @@ def test_all_missing():
 
 
 def test_empty_summary():
+    # Verify that an empty dataset produces an empty summary with the expected six columns.
 
     df = pd.DataFrame()
 
@@ -90,6 +95,7 @@ def test_empty_summary():
 
 
 def test_column_selection(sample_df):
+    # Verify that the summary contains only the explicitly selected column.
 
     report = outlier_summary(
         sample_df,
@@ -100,6 +106,7 @@ def test_column_selection(sample_df):
 
 
 def test_custom_thresholds(sample_df):
+    # Verify that custom thresholds are passed to both detection methods.
 
     report = outlier_summary(
         sample_df,
@@ -112,6 +119,7 @@ def test_custom_thresholds(sample_df):
 
 
 def test_original_dataframe_unchanged(sample_df):
+    # Verify that generating the summary does not modify the original DataFrame.
 
     original_df = sample_df.copy(deep=True)
 

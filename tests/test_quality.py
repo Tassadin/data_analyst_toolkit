@@ -16,6 +16,7 @@ def sample_df():
 
 
 def test_inspect_structure(sample_df):
+    # Verify that the dataset overview has six metrics and the expected two columns.
 
     report = inspect_data(sample_df)
 
@@ -25,6 +26,7 @@ def test_inspect_structure(sample_df):
 
 
 def test_dimensions(sample_df):
+    # Verify that the row and column counts match the input DataFrame.
 
     report = inspect_data(sample_df)
     metrics = report.set_index("Metric")["Value"]
@@ -34,6 +36,7 @@ def test_dimensions(sample_df):
 
 
 def test_duplicate_rows(sample_df):
+    # Verify that one repeated row is counted as a duplicate.
 
     report = inspect_data(sample_df)
     metrics = report.set_index("Metric")["Value"]
@@ -42,6 +45,7 @@ def test_duplicate_rows(sample_df):
 
 
 def test_missing_values(sample_df):
+    # Verify that the total number of missing cells is correct.
 
     report = inspect_data(sample_df)
     metrics = report.set_index("Metric")["Value"]
@@ -50,6 +54,7 @@ def test_missing_values(sample_df):
 
 
 def test_missing_percentage(sample_df):
+    # Verify that two missing cells out of twelve give a missing rate of 16.67%.
 
     report = inspect_data(sample_df)
     metrics = report.set_index("Metric")["Value"]
@@ -58,6 +63,7 @@ def test_missing_percentage(sample_df):
 
 
 def test_empty_dataframe():
+    # Verify that an empty DataFrame reports zero dimensions and avoids division by zero.
 
     df = pd.DataFrame()
 
@@ -70,6 +76,7 @@ def test_empty_dataframe():
 
 
 def test_all_missing():
+    # Verify that a DataFrame containing only missing cells reports 100% missing values.
 
     df = pd.DataFrame({
         "A": [np.nan, np.nan],
@@ -84,6 +91,7 @@ def test_all_missing():
 
 
 def test_memory_usage(sample_df):
+    # Verify that reported memory matches pandas deep memory usage in MiB.
 
     report = inspect_data(sample_df)
     metrics = report.set_index("Metric")["Value"]
@@ -96,6 +104,7 @@ def test_memory_usage(sample_df):
 
 
 def test_dataframe_unchanged(sample_df):
+    # Verify that inspecting a DataFrame does not modify the original data.
 
     original_df = sample_df.copy(deep=True)
 
